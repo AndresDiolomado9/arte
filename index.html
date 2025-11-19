@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arte & Estilo - Tienda de Arte Online</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login, .btn-cart-nav, .btn-admin {
+            background: white;
+            color: #667eea;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-admin {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .btn-login:hover, .btn-cart-nav:hover, .btn-admin:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .product-options {
+            margin-bottom: 15px;
+        }
+
+        .product-options label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .product-options select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-top: 5px;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-delete-product {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Modal Carrito */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active {
+            right: 0;
+            display: block;
+        }
+
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-controls button {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        /* Modal Login */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-box h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .btn-login-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Checkout Modal */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10002;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .checkout-box h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .user-badge {
+            background: white;
+            color: #667eea;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .admin-badge {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        /* Admin Modal */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10003;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .admin-box h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .size-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .size-input-group input {
+            flex: 1;
+        }
+
+        .size-input-group button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-palette"></i> Arte & Estilo
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productos">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Sobre Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn-cart-nav" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartBadge">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" id="adminButton" style="display: none;">
+                        <button class="btn-admin" onclick="toggleAdmin()">
+                            <i class="fas fa-cog"></i> Panel Admin
+                        </button>
+                    </li>
+                    <li class="nav-item" id="loginButton">
+                        <button class="btn-login" onclick="toggleLogin()">
+                            <i class="fas fa-user"></i> Iniciar Sesión
+                        </button>
+                    </li>
+                    <li class="nav-item" id="userInfo" style="display: none;">
+                        <span class="user-badge" id="userBadge">
+                            <i class="fas fa-user"></i> <span id="userName"></span>
+                        </span>
+                        <button class="btn-login" onclick="logout()" style="background: #ff6b6b; margin-left: 10px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1><i class="fas fa-paint-brush"></i> Descubre Arte Único</h1>
+            <p>Explora nuestra exclusiva colección de obras de arte originales</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="productos">
+        <div class="container">
+            <div class="row" id="productsContainer">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3><i class="fas fa-shopping-cart"></i> Mi Carrito</h3>
+                <button onclick="toggleCart()" style="background: none; border: none; color: white; font-size: 1.5rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Tu carrito está vacío</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="d-flex justify-content-between mb-3">
+                <strong>Total:</strong>
+                <strong id="cartTotal" style="color: #667eea; font-size: 1.5rem;">$0.00</strong>
+            </div>
+            <button class="btn-add-cart" onclick="proceedToCheckout()">
+                <i class="fas fa-credit-card"></i> Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h2><i class="fas fa-user-circle"></i> Iniciar Sesión</h2>
+            <input type="email" id="emailInput" placeholder="Correo electrónico" required>
+            <input type="password" id="passwordInput" placeholder="Contraseña" required>
+            <button class="btn-login-submit" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Ingresar
+            </button>
+            <button class="btn-login-submit" onclick="toggleLogin()" style="background: #95a5a6; margin-top: 10px;">
+                Cancelar
+            </button>
+            <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9rem;">
+                Usuario admin: admin@arte.com | Contraseña: admin123
+            </p>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-box">
+            <h2><i class="fas fa-credit-card"></i> Finalizar Compra</h2>
+            
+            <div class="form-section">
+                <h4>Información de Envío</h4>
+                <input type="text" class="form-control mb-3" placeholder="Nombre completo" required>
+                <input type="text" class="form-control mb-3" placeholder="Dirección" required>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <input type="text" class="form-control" placeholder="Ciudad" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <input type="text" class="form-control" placeholder="Código Postal" required>
+                    </div>
+                </div>
+                <input type="tel" class="form-control mb-3" placeholder="Teléfono" required>
+            </div>
+
+            <div class="form-section">
+                <h4>Información de Pago</h4>
+                <input type="text" class="form-control mb-3" placeholder="Número de tarjeta" required>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <input type="text" class="form-control" placeholder="MM/AA" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <input type="text" class="form-control" placeholder="CVV" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total a Pagar:</strong>
+                    <strong id="checkoutTotal" style="color: #667eea; font-size: 1.5rem;">$0.00</strong>
+                </div>
+            </div>
+
+            <button class="btn-add-cart" onclick="completePurchase()">
+                <i class="fas fa-check-circle"></i> Confirmar Compra
+            </button>
+            <button class="btn-add-cart" onclick="closeCheckout()" style="background: #95a5a6; margin-top: 10px;">
+                Cancelar
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-box">
+            <h2><i class="fas fa-cog"></i> Panel de Administración</h2>
+            
+            <div class="form-section">
+                <h4>Agregar Nuevo Producto</h4>
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Producto</label>
+                    <input type="text" id="productName" class="form-control" placeholder="Ej: Sinfonía de Colores">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Precio ($)</label>
+                    <input type="number" id="productPrice" class="form-control" placeholder="Ej: 1250">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">URL de la Imagen</label>
+                    <input type="text" id="productImage" class="form-control" placeholder="https://..." onchange="previewImage()">
+                    <img id="imagePreview" class="image-preview">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Categoría</label>
+                    <select id="productCategory" class="form-control">
+                        <option value="Pintura Abstracta">Pintura Abstracta</option>
+                        <option value="Escultura">Escultura</option>
+                        <option value="Arte Digital">Arte Digital</option>
+                        <option value="Fotografía">Fotografía</option>
+                        <option value="Arte Urbano">Arte Urbano</option>
+                        <option value="Ilustración">Ilustración</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea id="productDescription" class="form-control" rows="2" placeholder="Descripción breve del producto"></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Tamaños Disponibles</label>
+                    <div id="sizesContainer">
+                        <div class="size-input-group">
+                            <input type="text" class="form-control" placeholder="Ej: 40x60 cm" id="size0">
+                        </div>
+                    </div>
+                    <button class="btn btn-sm" onclick="addSizeInput()" style="background: #667eea; color: white; margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Agregar Tamaño
+                    </button>
+                </div>
+                
+                <button class="btn-add-cart" onclick="addProduct()">
+                    <i class="fas fa-plus-circle"></i> Agregar Producto
+                </button>
+                <button class="btn-add-cart" onclick="toggleAdmin()" style="background: #95a5a6; margin-top: 10px;">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Base de datos de productos
+        let products = [
+            {
+                id: 1,
+                name: "Sinfonía de Colores",
+                price: 1250,
+                image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&h=600&fit=crop",
+                category: "Pintura Abstracta",
+                sizes: ["40x60 cm", "60x80 cm", "80x100 cm"],
+                description: "Obra original en acrílico sobre lienzo"
+            },
+            {
+                id: 2,
+                name: "Formas del Futuro",
+                price: 3800,
+                image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&h=600&fit=crop",
+                category: "Escultura",
+                sizes: ["20 cm", "35 cm", "50 cm"],
+                description: "Escultura contemporánea en bronce pulido"
+            },
+            {
+                id: 3,
+                name: "Universo Digital",
+                price: 650,
+                image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&h=600&fit=crop",
+                category: "Arte Digital",
+                sizes: ["40x50 cm", "60x80 cm"],
+                description: "Print de edición limitada"
+            },
+            {
+                id: 4,
+                name: "Paisaje Onírico",
+                price: 890,
+                image: "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=800&h=600&fit=crop",
+                category: "Fotografía",
+                sizes: ["50x70 cm", "70x100 cm"],
+                description: "Fotografía fine art"
+            },
+            {
+                id: 5,
+                name: "Expresión Callejera",
+                price: 2200,
+                image: "https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800&h=600&fit=crop",
+                category: "Arte Urbano",
+                sizes: ["80x100 cm", "100x120 cm"],
+                description: "Obra original en spray y acrílico"
+            },
+            {
+                id: 6,
+                name: "Sueños Ilustrados",
+                price: 480,
+                image: "https://images.unsplash.com/photo-1578301978018-3005759f48f7?w=800&h=600&fit=crop",
+                category: "Ilustración",
+                sizes: ["30x40 cm", "40x50 cm"],
+                description: "Ilustración original en tinta y acuarela"
+            }
+        ];
+
+        let cart = [];
+        let currentUser = null;
+        let isAdmin = false;
+        let sizeInputCount = 1;
+
+        // Cargar productos
+        function loadProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = products.map(product => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-info">
+                            <div style="color: #667eea; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;">
+                                ${product.category}
+                            </div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">${product.description}</p>
+                            <div class="product-price">$${product.price}</div>
+                            
+                            <div class="product-options">
+                                <label>Tamaño:</label>
+                                <select id="size-${product.id}" class="form-select">
+                                    ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join('')}
+                                </select>
+                            </div>
+                            
+                            <div class="product-options">
+                                <label>Cantidad:</label>
+                                <select id="quantity-${product.id}" class="form-select">
+                                    ${[1,2,3,4,5].map(q => `<option value="${q}">${q}</option>`).join('')}
+                                </select>
+                            </div>
+                            
+                            <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                                <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                            </button>
+                            
+                            ${isAdmin ? `<button class="btn-delete-product" onclick="deleteProduct(${product.id})">
+                                <i class="fas fa-trash"></i> Eliminar Producto
+                            </button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Agregar al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = document.getElementById(`size-${productId}`).value;
+            const quantity = parseInt(document.getElementById(`quantity-${productId}`).value);
+            
+            const existingItem = cart.find(item => item.id === productId && item.size === size);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...product,
+                    size,
+                    quantity
+                });
+            }
+            
+            updateCart();
+            showNotification('Producto agregado al carrito');
+        }
+
+        // Actualizar carrito
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Tu carrito está vacío</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+            
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <strong>${item.name}</strong>
+                        <div style="color: #666; font-size: 0.85rem; margin-top: 5px;">
+                            Tamaño: ${item.size}
+                        </div>
+                        <div style="color: #667eea; font-weight: bold; margin-top: 5px;">
+                            ${item.price} x ${item.quantity}
+                        </div>
+                        <div class="quantity-controls">
+                            <button onclick="updateQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)">+</button>
+                            <button onclick="removeFromCart(${index})" style="background: #ff6b6b; margin-left: auto;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Actualizar cantidad
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        // Eliminar del carrito
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+            showNotification('Producto eliminado del carrito');
+        }
+
+        // Toggle carrito
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            const overlay = document.getElementById('cartOverlay');
+            modal.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Toggle login
+        function toggleLogin() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.toggle('active');
+        }
+
+        // Toggle admin
+        function toggleAdmin() {
+            if (!isAdmin) {
+                showNotification('Acceso denegado. Solo para administradores.');
+                return;
+            }
+            const modal = document.getElementById('adminModal');
+            modal.classList.toggle('active');
+        }
+
+        // Login
+        function login() {
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+            
+            if (!email || !password) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            // Verificar si es admin
+            if (email === 'admin@arte.com' && password === 'admin123') {
+                isAdmin = true;
+                currentUser = 'Administrador';
+                document.getElementById('adminButton').style.display = 'block';
+                document.getElementById('userBadge').classList.add('admin-badge');
+            } else {
+                isAdmin = false;
+                currentUser = email.split('@')[0];
+            }
+            
+            document.getElementById('loginButton').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            document.getElementById('userName').textContent = currentUser;
+            toggleLogin();
+            loadProducts(); // Recargar para mostrar botones de eliminar si es admin
+            showNotification(`¡Bienvenido ${currentUser}!`);
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            document.getElementById('loginButton').style.display = 'block';
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('adminButton').style.display = 'none';
+            document.getElementById('userBadge').classList.remove('admin-badge');
+            loadProducts(); // Recargar para ocultar botones de eliminar
+            showNotification('Sesión cerrada');
+        }
+
+        // Proceder al checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            if (!currentUser) {
+                toggleCart();
+                toggleLogin();
+                showNotification('Por favor inicia sesión para continuar');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('checkoutTotal').textContent = `${total.toFixed(2)}`;
+            document.getElementById('checkoutModal').classList.add('active');
+            toggleCart();
+        }
+
+        // Cerrar checkout
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        // Completar compra
+        function completePurchase() {
+            alert('¡Compra realizada con éxito! Recibirás un email de confirmación.');
+            cart = [];
+            updateCart();
+            closeCheckout();
+        }
+
+        // Preview imagen
+        function previewImage() {
+            const url = document.getElementById('productImage').value;
+            const preview = document.getElementById('imagePreview');
+            if (url) {
+                preview.src = url;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Agregar input de tamaño
+        function addSizeInput() {
+            const container = document.getElementById('sizesContainer');
+            const div = document.createElement('div');
+            div.className = 'size-input-group';
+            div.innerHTML = `
+                <input type="text" class="form-control" placeholder="Ej: 60x80 cm" id="size${sizeInputCount}">
+                <button onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(div);
+            sizeInputCount++;
+        }
+
+        // Agregar producto
+        function addProduct() {
+            const name = document.getElementById('productName').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const image = document.getElementById('productImage').value;
+            const category = document.getElementById('productCategory').value;
+            const description = document.getElementById('productDescription').value;
+            
+            // Obtener todos los tamaños
+            const sizes = [];
+            const sizeInputs = document.querySelectorAll('#sizesContainer input');
+            sizeInputs.forEach(input => {
+                if (input.value.trim()) {
+                    sizes.push(input.value.trim());
+                }
+            });
+            
+            // Validación
+            if (!name || !price || !image || !description || sizes.length === 0) {
+                alert('Por favor completa todos los campos y agrega al menos un tamaño');
+                return;
+            }
+            
+            // Crear nuevo producto
+            const newProduct = {
+                id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                name,
+                price,
+                image,
+                category,
+                sizes,
+                description
+            };
+            
+            products.push(newProduct);
+            loadProducts();
+            
+            // Limpiar formulario
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('sizesContainer').innerHTML = `
+                <div class="size-input-group">
+                    <input type="text" class="form-control" placeholder="Ej: 40x60 cm" id="size0">
+                </div>
+            `;
+            sizeInputCount = 1;
+            
+            showNotification('¡Producto agregado exitosamente!');
+            toggleAdmin();
+        }
+
+        // Eliminar producto
+        function deleteProduct(productId) {
+            if (confirm('¿Estás seguro de que deseas eliminar este producto?')) {
+                products = products.filter(p => p.id !== productId);
+                loadProducts();
+                showNotification('Producto eliminado');
+            }
+        }
+
+        // Notificaciones
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 10003;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Inicializar
+        loadProducts();
+    </script>
+</body>
+</html>
